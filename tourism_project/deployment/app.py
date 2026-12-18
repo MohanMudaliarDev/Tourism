@@ -4,7 +4,7 @@ import pandas as pd
 import joblib
 
 # Load the model committed by the pipeline (sits next to this file)
-model_path = os.path.join(os.path.dirname(_file_), "tourism_v1.joblib")
+model_path = os.path.join(os.path.dirname(__file__), "tourism_v1.joblib")
 model = joblib.load(model_path)
 
 st.title("Tourism Prediction App")
