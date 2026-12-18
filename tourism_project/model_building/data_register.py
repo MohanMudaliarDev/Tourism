@@ -11,7 +11,7 @@ expected_columns = [
     "Occupation", "Gender", "NumberOfPersonVisiting", "NumberOfFollowups",
     "ProductPitched", "PreferredPropertyStar", "MaritalStatus", "NumberOfTrips",
     "Passport", "PitchSatisfactionScore", "OwnCar", "NumberOfChildrenVisiting",
-    "Designation", "MonthlyIncome",
+    "Designation", "MonthlyIncome"
 ]
 missing = [c for c in expected_columns if c not in df.columns]
 if missing:
