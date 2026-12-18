@@ -29,4 +29,3 @@ ytest.to_csv("ytest.csv", index=False)
 
 print(df['Gender'].value_counts(), '\n', df['MaritalStatus'].value_counts())
 print("Data prepared: train/test splits written.")
-print("Type values kept as:", sorted(X["Type"].unique()))
