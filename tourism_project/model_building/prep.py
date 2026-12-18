@@ -2,6 +2,8 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
+df = pd.read_csv("tourism_project/data/tourism.csv", index_col=0)
+
 # Unnecessary columns: row index and unique identifier carry no signaldf = pd.read_csv("tourism_project/data/tourism.csv")
 df = df.drop(columns=["Unnamed: 0", "CustomerID"], errors="ignore")
 df = df.drop_duplicates()
