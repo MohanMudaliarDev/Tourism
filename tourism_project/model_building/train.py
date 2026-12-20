@@ -11,8 +11,8 @@ from sklearn.metrics import classification_report
 import joblib
 import mlflow
 
-mlflow.set_tracking_uri("http://localhost:5000")
-mlflow.set_experiment("MLOps_tourism")
+mlflow.set_tracking_uri("http://localhost:5000")  # the workflow starts the MLflow server before running this script
+mlflow.set_experiment("MLOps_tourism")  # groups all runs under one experiment
 
 # Xtrain/Xtest/ytrain/ytest are downloaded from the previous job's artifact
 Xtrain = pd.read_csv("Xtrain.csv")
@@ -20,7 +20,7 @@ Xtest  = pd.read_csv("Xtest.csv")
 ytrain = pd.read_csv("ytrain.csv").squeeze()
 ytest  = pd.read_csv("ytest.csv").squeeze()
 
-# One-hot encode 'Type' and scale numeric features
+# Feature groups: numeric features are scaled, categorical features are one-hot encoded
 numeric_features = ["Age", "MonthlyIncome", "DurationOfPitch", "NumberOfPersonVisiting", 
                     "NumberOfFollowups", "NumberOfTrips", "NumberOfChildrenVisiting"]
 categorical_features = ["TypeofContact","Occupation","Gender","MaritalStatus","CityTier", 
