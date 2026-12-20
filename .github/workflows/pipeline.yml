@@ -1,3 +1,4 @@
+# CI/CD pipeline: Register dataset -> Prepare data -> Train model (MLflow) -> commit the model to the repo
 name: Tourism Project CI/CD Pipeline
 
 on:
@@ -6,6 +7,7 @@ on:
       - main            # Automatically triggers on push to the main branch
   workflow_dispatch:     # lets you click "Run workflow" in the Actions tab
 
+# Allows the workflow to push the trained model back to the repository
 permissions:
   contents: write
 
@@ -75,6 +77,7 @@ jobs:
           sleep 5                                        # give the server a moment to start
       - name: Train model with MLflow tracking
         run: python tourism_project/model_building/train.py
+      # Commit the model so Streamlit Community Cloud can redeploy; [skip ci] stops this push re-triggering the workflow
       - name: Commit trained model
         run: |
           git config user.name "github-actions[bot]"
