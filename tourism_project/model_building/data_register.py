@@ -3,7 +3,7 @@ import pandas as pd
 RAW_PATH = "tourism_project/data/tourism.csv"
 
 # Load the raw dataset
-df = pd.read_csv(RAW_PATH, index_col=0)
+df = pd.read_csv(RAW_PATH, index_col=0) # first column is a saved row index, so it becomes the index
 
 # Validate that the expected columns are present before registering it
 expected_columns = [
